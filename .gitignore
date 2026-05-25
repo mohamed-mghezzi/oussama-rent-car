@@ -1,0 +1,23 @@
+# system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# node (if used later)
+node_modules/
+npm-debug.log
+
+# env files (لا ترفعها على GitHub أبداً)
+.env
+.env.local
+.env.production
+
+# build
+dist/
+build/

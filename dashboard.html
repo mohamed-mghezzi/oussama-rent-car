@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة التحكم - Oussama Rent Car</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="dash.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard">
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>جاري تحميل لوحة التحكم...</p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="dashboard-container" id="dashboard-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Logo -->
+            <div class="sidebar-header">
+                <div class="admin-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h3>Oussama Rent Car</h3>
+                        <p>لوحة التحكم</p>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Admin Info -->
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="admin-details">
+                    <h4>المسؤول</h4>
+                    <p>admin@oussama-rent-car.dz</p>
+                </div>
+                <div class="admin-status">
+                    <span class="status-dot online"></span>
+                    <span>متصل</span>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-page="bookings">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>الحجوزات</span>
+                    <span class="nav-badge">3</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-page="cars">
+                    <i class="fas fa-car"></i>
+                    <span>السيارات</span>
+                    <span class="nav-badge">12</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-page="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span>الرسائل</span>
+                    <span class="nav-badge">5</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-page="customers">
+                    <i class="fas fa-users"></i>
+                    <span>العملاء</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>التقارير</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-action="logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="page-title">
+                    <h1><i class="fas fa-home"></i> لوحة التحكم</h1>
+                    <p>مرحباً بك في نظام إدارة Oussama Rent Car</p>
+                </div>
+                
+                <div class="top-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="ابحث...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    
+                    <div class="notifications">
+                        <button class="notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-count">3</span>
+                        </button>
+                    </div>
+                    
+                    <div class="date-time">
+                        <span id="current-date">--/--/----</span>
+                        <span id="current-time">--:--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboard-content">
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-revenue">0 دج</h3>
+                            <p>الإيرادات الكلية</p>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>12% عن الشهر الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-bookings">0</h3>
+                            <p>إجمالي الحجوزات</p>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8% عن الشهر الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="available-cars">0</h3>
+                            <p>السيارات المتاحة</p>
+                            <div class="stat-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>3% عن الأسبوع الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pending-bookings">0</h3>
+                            <p>حجوزات قيد الانتظار</p>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>5% عن الأسبوع الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-line"></i> الإيرادات الشهرية</h3>
+                            <div class="chart-actions">
+                                <select>
+                                    <option>آخر 6 أشهر</option>
+                                    <option>هذا العام</option>
+                                    <option>العام الماضي</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder" id="revenue-chart">
+                            <i class="fas fa-chart-bar"></i>
+                            <p>رسم بياني للإيرادات الشهرية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-pie"></i> توزيع الحجوزات</h3>
+                            <div class="chart-actions">
+                                <select>
+                                    <option>هذا الشهر</option>
+                                    <option>الأسبوع الحالي</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder" id="bookings-chart">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>رسم بياني لتوزيع الحجوزات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3><i class="fas fa-history"></i> أحدث الحجوزات</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="addNewBooking()">
+                                <i class="fas fa-plus"></i> حجز جديد
+                            </button>
+                            <button class="btn btn-secondary" onclick="refreshBookings()">
+                                <i class="fas fa-sync"></i> تحديث
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="bookings-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الحجز</th>
+                                    <th>العميل</th>
+                                    <th>السيارة</th>
+                                    <th>من تاريخ</th>
+                                    <th>إلى تاريخ</th>
+                                    <th>السعر</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="pagination">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Recent Messages -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3><i class="fas fa-envelope"></i> أحدث الرسائل</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-secondary" onclick="refreshMessages()">
+                                <i class="fas fa-sync"></i> تحديث
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="messages-table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>الهاتف</th>
+                                    <th>الرسالة</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookings Content (Hidden by default) -->
+            <div id="bookings-content" style="display: none;">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3><i class="fas fa-calendar-check"></i> إدارة الحجوزات</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="addNewBooking()">
+                                <i class="fas fa-plus"></i> حجز جديد
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportBookings()">
+                                <i class="fas fa-download"></i> تصدير
+                            </button>
+                            <button class="btn btn-secondary" onclick="printBookings()">
+                                <i class="fas fa-print"></i> طباعة
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label>الحالة:</label>
+                            <select id="filter-status">
+                                <option value="">جميع الحالات</option>
+                                <option value="pending">قيد الانتظار</option>
+                                <option value="confirmed">مؤكد</option>
+                                <option value="cancelled">ملغي</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>التاريخ من:</label>
+                            <input type="date" id="filter-date-from">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>إلى:</label>
+                            <input type="date" id="filter-date-to">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>نوع السيارة:</label>
+                            <select id="filter-car-type">
+                                <option value="">جميع الأنواع</option>
+                                <option value="economy">اقتصادية</option>
+                                <option value="suv">دفع رباعي</option>
+                                <option value="luxury">فاخرة</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="filterBookings()">
+                            <i class="fas fa-filter"></i> تصفية
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearFilters()">
+                            <i class="fas fa-times"></i> إلغاء الفلاتر
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="all-bookings-table">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <input type="checkbox" id="select-all">
+                                    </th>
+                                    <th>رقم الحجز</th>
+                                    <th>العميل</th>
+                                    <th>الهاتف</th>
+                                    <th>السيارة</th>
+                                    <th>التواريخ</th>
+                                    <th>المدة</th>
+                                    <th>السعر</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-footer">
+                        <div class="bulk-actions">
+                            <select id="bulk-action">
+                                <option value="">إجراء جماعي...</option>
+                                <option value="confirm">تأكيد الحجوزات</option>
+                                <option value="cancel">إلغاء الحجوزات</option>
+                                <option value="delete">حذف الحجوزات</option>
+                            </select>
+                            <button class="btn btn-secondary" onclick="applyBulkAction()">
+                                تطبيق
+                            </button>
+                        </div>
+                        
+                        <div class="pagination">
+                            <!-- سيتم ملؤها بواسطة JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cars Content (Hidden by default) -->
+            <div id="cars-content" style="display: none;">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3><i class="fas fa-car"></i> إدارة السيارات</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="addNewCar()">
+                                <i class="fas fa-plus"></i> إضافة سيارة
+                            </button>
+                            <button class="btn btn-secondary" onclick="importCars()">
+                                <i class="fas fa-upload"></i> استيراد
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="view-toggle">
+                        <button class="btn btn-secondary active" onclick="toggleView('grid')">
+                            <i class="fas fa-th"></i> شبكة
+                        </button>
+                        <button class="btn btn-secondary" onclick="toggleView('list')">
+                            <i class="fas fa-list"></i> قائمة
+                        </button>
+                    </div>
+                    
+                    <!-- Grid View -->
+                    <div class="cars-grid" id="cars-grid-view">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                    
+                    <!-- List View -->
+                    <div class="table-container" id="cars-list-view" style="display: none;">
+                        <table id="cars-table">
+                            <thead>
+                                <tr>
+                                    <th>الصورة</th>
+                                    <th>اسم السيارة</th>
+                                    <th>النوع</th>
+                                    <th>السعر اليومي</th>
+                                    <th>الحالة</th>
+                                    <th>المميزات</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="pagination">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Content (Hidden by default) -->
+            <div id="messages-content" style="display: none;">
+                <div class="messages-container">
+                    <div class="messages-sidebar">
+                        <div class="messages-header">
+                            <h4><i class="fas fa-inbox"></i> صندوق الوارد</h4>
+                            <button class="btn btn-sm btn-primary" onclick="composeMessage()">
+                                <i class="fas fa-edit"></i> رسالة جديدة
+                            </button>
+                        </div>
+                        
+                        <div class="message-folders">
+                            <a href="#" class="folder active">
+                                <i class="fas fa-inbox"></i>
+                                <span>الوارد</span>
+                                <span class="badge">12</span>
+                            </a>
+                            <a href="#" class="folder">
+                                <i class="fas fa-star"></i>
+                                <span>المهمة</span>
+                            </a>
+                            <a href="#" class="folder">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>المرسلة</span>
+                            </a>
+                            <a href="#" class="folder">
+                                <i class="fas fa-trash"></i>
+                                <span>المحذوفة</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="messages-main">
+                        <div class="messages-list">
+                            <!-- سيتم ملؤها بواسطة JavaScript -->
+                        </div>
+                        
+                        <div class="message-view" id="message-view" style="display: none;">
+                            <div class="message-header">
+                                <button class="btn btn-sm btn-secondary" onclick="closeMessageView()">
+                                    <i class="fas fa-arrow-right"></i> رجوع
+                                </button>
+                                <div class="message-actions">
+                                    <button class="btn-icon" title="رد">
+                                        <i class="fas fa-reply"></i>
+                                    </button>
+                                    <button class="btn-icon" title="حذف">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    <button class="btn-icon" title="طباعة">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="message-content" id="message-content">
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Content (Hidden by default) -->
+            <div id="customers-content" style="display: none;">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3><i class="fas fa-users"></i> إدارة العملاء</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="addNewCustomer()">
+                                <i class="fas fa-user-plus"></i> عميل جديد
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportCustomers()">
+                                <i class="fas fa-download"></i> تصدير
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="customers-table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>الهاتف</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>عدد الحجوزات</th>
+                                    <th>إجمالي الإنفاق</th>
+                                    <th>تاريخ التسجيل</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="pagination">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Content (Hidden by default) -->
+            <div id="reports-content" style="display: none;">
+                <div class="reports-container">
+                    <div class="reports-header">
+                        <h2><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</h2>
+                        <div class="report-period">
+                            <select id="report-period">
+                                <option value="month">هذا الشهر</option>
+                                <option value="quarter">هذا الربع</option>
+                                <option value="year">هذا العام</option>
+                                <option value="custom">فترة مخصصة</option>
+                            </select>
+                            
+                            <div id="custom-period" style="display: none;">
+                                <input type="date" id="report-from">
+                                <span>إلى</span>
+                                <input type="date" id="report-to">
+                                <button class="btn btn-primary" onclick="generateReport()">
+                                    <i class="fas fa-filter"></i> تطبيق
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="report-cards">
+                        <div class="report-card">
+                            <h3><i class="fas fa-money-bill-wave"></i> ملخص الإيرادات</h3>
+                            <div class="report-summary">
+                                <div class="summary-item">
+                                    <span class="label">الإيرادات الكلية</span>
+                                    <span class="value" id="total-revenue-report">0 دج</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">متوسط الحجز</span>
+                                    <span class="value" id="avg-booking-report">0 دج</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">أعلى حجز</span>
+                                    <span class="value" id="max-booking-report">0 دج</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <h3><i class="fas fa-car"></i> إحصائيات السيارات</h3>
+                            <div class="report-summary">
+                                <div class="summary-item">
+                                    <span class="label">السيارات الأكثر طلباً</span>
+                                    <span class="value" id="popular-car">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">أعلى إيراد</span>
+                                    <span class="value" id="revenue-car">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">نسبة الإشغال</span>
+                                    <span class="value" id="occupancy-rate">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <h3><i class="fas fa-chart-pie"></i> توزيع الحجوزات</h3>
+                            <div class="chart-placeholder" id="distribution-chart">
+                                <i class="fas fa-chart-pie"></i>
+                                <p>رسم بياني للتوزيع</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detailed-report">
+                        <h3><i class="fas fa-table"></i> تقرير مفصل</h3>
+                        <div class="table-container">
+                            <table id="detailed-report-table">
+                                <thead>
+                                    <tr>
+                                        <th>الشهر</th>
+                                        <th>عدد الحجوزات</th>
+                                        <th>الإيرادات</th>
+                                        <th>متوسط الإيراد اليومي</th>
+                                        <th>أيام الإشغال</th>
+                                        <th>نسبة النمو</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="report-actions">
+                        <button class="btn btn-primary" onclick="printReport()">
+                            <i class="fas fa-print"></i> طباعة التقرير
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportReport()">
+                            <i class="fas fa-download"></i> تصدير كـ Excel
+                        </button>
+                        <button class="btn btn-secondary" onclick="emailReport()">
+                            <i class="fas fa-envelope"></i> إرسال بالبريد
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Content (Hidden by default) -->
+            <div id="settings-content" style="display: none;">
+                <div class="settings-container">
+                    <div class="settings-tabs">
+                        <button class="settings-tab active" data-tab="general">
+                            <i class="fas fa-cog"></i> عام
+                        </button>
+                        <button class="settings-tab" data-tab="website">
+                            <i class="fas fa-globe"></i> الموقع
+                        </button>
+                        <button class="settings-tab" data-tab="notifications">
+                            <i class="fas fa-bell"></i> الإشعارات
+                        </button>
+                        <button class="settings-tab" data-tab="security">
+                            <i class="fas fa-shield-alt"></i> الأمان
+                        </button>
+                        <button class="settings-tab" data-tab="backup">
+                            <i class="fas fa-database"></i> النسخ الاحتياطي
+                        </button>
+                    </div>
+                    
+                    <div class="settings-content">
+                        <!-- General Settings -->
+                        <div class="settings-tab-content active" id="general-tab">
+                            <h3><i class="fas fa-cog"></i> الإعدادات العامة</h3>
+                            <form id="general-settings-form">
+                                <div class="form-group">
+                                    <label>اسم الشركة:</label>
+                                    <input type="text" value="Oussama Rent Car" required>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>رقم الهاتف:</label>
+                                        <input type="tel" value="+213563701707" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>رقم الواتساب:</label>
+                                        <input type="tel" value="+213563701707">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني:</label>
+                                    <input type="email" value="info@oussama-rent-car.dz" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>العنوان:</label>
+                                    <textarea rows="3">الجزائر العاصمة، الجزائر</textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>ساعات العمل:</label>
+                                    <input type="text" value="8 صباحاً - 10 مساءً (كل الأيام)">
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> حفظ التغييرات
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Website Settings -->
+                        <div class="settings-tab-content" id="website-tab" style="display: none;">
+                            <h3><i class="fas fa-globe"></i> إعدادات الموقع</h3>
+                            <form id="website-settings-form">
+                                <div class="form-group">
+                                    <label>عنوان الموقع (SEO):</label>
+                                    <input type="text" value="Oussama Rent Car - تأجير سيارات فاخرة">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>وصف الموقع (SEO):</label>
+                                    <textarea rows="3">تأجير سيارات فاخرة في الجزائر - مرسيدس، بي إم دبليو، رينج روفر - خدمة 24/7</textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>الكلمات المفتاحية:</label>
+                                    <input type="text" value="تأجير سيارات, سيارات فاخرة, تأجير سيارات الجزائر">
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>لغة الموقع الافتراضية:</label>
+                                        <select>
+                                            <option value="ar" selected>العربية</option>
+                                            <option value="fr">الفرنسية</option>
+                                            <option value="en">الإنجليزية</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>العملة:</label>
+                                        <select>
+                                            <option value="DZD" selected>دينار جزائري (دج)</option>
+                                            <option value="USD">دولار أمريكي ($)</option>
+                                            <option value="EUR">يورو (€)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>روابط السوشيال ميديا:</label>
+                                    <div class="social-links">
+                                        <div class="social-link-input">
+                                            <i class="fab fa-facebook"></i>
+                                            <input type="url" placeholder="رابط الفيسبوك">
+                                        </div>
+                                        <div class="social-link-input">
+                                            <i class="fab fa-instagram"></i>
+                                            <input type="url" placeholder="رابط إنستغرام">
+                                        </div>
+                                        <div class="social-link-input">
+                                            <i class="fab fa-twitter"></i>
+                                            <input type="url" placeholder="رابط تويتر">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> حفظ التغييرات
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Notifications Settings -->
+                        <div class="settings-tab-content" id="notifications-tab" style="display: none;">
+                            <h3><i class="fas fa-bell"></i> إعدادات الإشعارات</h3>
+                            <form id="notifications-settings-form">
+                                <div class="form-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox" checked>
+                                        <span>إشعارات البريد الإلكتروني</span>
+                                    </label>
+                                    <small>إرسال إشعارات عند إنشاء حجوزات جديدة</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox">
+                                        <span>إشعارات واتساب</span>
+                                    </label>
+                                    <small>إرسال إشعارات واتساب للحجوزات المهمة</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox" checked>
+                                        <span>تذكيرات التجديد</span>
+                                    </label>
+                                    <small>إرسال تذكيرات قبل انتهاء فترة الحجز</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>البريد الإلكتروني للإشعارات:</label>
+                                    <input type="email" value="notifications@oussama-rent-car.dz">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>رقم واتساب للإشعارات:</label>
+                                    <input type="tel" value="+213563701707">
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> حفظ التغييرات
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Security Settings -->
+                        <div class="settings-tab-content" id="security-tab" style="display: none;">
+                            <h3><i class="fas fa-shield-alt"></i> إعدادات الأمان</h3>
+                            <form id="security-settings-form">
+                                <div class="form-group">
+                                    <label>اسم المستخدم الحالي:</label>
+                                    <input type="text" value="admin" readonly>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>كلمة المرور الحالية:</label>
+                                    <input type="password" placeholder="أدخل كلمة المرور الحالية">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>كلمة المرور الجديدة:</label>
+                                    <input type="password" placeholder="كلمة المرور الجديدة">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>تأكيد كلمة المرور:</label>
+                                    <input type="password" placeholder="أعد إدخال كلمة المرور الجديدة">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>مدة انتهاء الجلسة:</label>
+                                    <select>
+                                        <option value="1">ساعة واحدة</option>
+                                        <option value="4">4 ساعات</option>
+                                        <option value="8" selected>8 ساعات</option>
+                                        <option value="24">24 ساعة</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox" checked>
+                                        <span>طلب كلمة المرور عند التعديلات الحساسة</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox">
+                                        <span>تفعيل المصادقة الثنائية</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> تحديث الأمان
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Backup Settings -->
+                        <div class="settings-tab-content" id="backup-tab" style="display: none;">
+                            <h3><i class="fas fa-database"></i> النسخ الاحتياطي</h3>
+                            
+                            <div class="backup-info">
+                                <div class="backup-stat">
+                                    <i class="fas fa-database"></i>
+                                    <div>
+                                        <h4>حجم البيانات</h4>
+                                        <p>12.5 ميجابايت</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="backup-stat">
+                                    <i class="fas fa-history"></i>
+                                    <div>
+                                        <h4>آخر نسخة احتياطية</h4>
+                                        <p>2024-05-28 10:30</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="backup-actions">
+                                <button class="btn btn-primary" onclick="createBackup()">
+                                    <i class="fas fa-save"></i> إنشاء نسخة احتياطية الآن
+                                </button>
+                                
+                                <button class="btn btn-secondary" onclick="restoreBackup()">
+                                    <i class="fas fa-undo"></i> استعادة نسخة
+                                </button>
+                                
+                                <button class="btn btn-secondary" onclick="downloadBackup()">
+                                    <i class="fas fa-download"></i> تحميل النسخ الاحتياطية
+                                </button>
+                            </div>
+                            
+                            <div class="backup-schedule">
+                                <h4><i class="fas fa-clock"></i> جدولة النسخ الاحتياطية</h4>
+                                
+                                <div class="form-group">
+                                    <label class="checkbox">
+                                        <input type="checkbox" checked>
+                                        <span>تفعيل النسخ الاحتياطية التلقائية</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>التكرار:</label>
+                                        <select>
+                                            <option value="daily">يومياً</option>
+                                            <option value="weekly" selected>أسبوعياً</option>
+                                            <option value="monthly">شهرياً</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>اليوم:</label>
+                                        <select>
+                                            <option value="sunday">الأحد</option>
+                                            <option value="monday">الإثنين</option>
+                                            <option value="tuesday">الثلاثاء</option>
+                                            <option value="wednesday">الأربعاء</option>
+                                            <option value="thursday">الخميس</option>
+                                            <option value="friday">الجمعة</option>
+                                            <option value="saturday">السبت</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>الوقت:</label>
+                                        <input type="time" value="02:00">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-primary" onclick="saveBackupSchedule()">
+                                        <i class="fas fa-save"></i> حفظ الجدولة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals will be inserted here by JavaScript -->
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <div class="toast-message"></div>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="toast-progress"></div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="cloudinary-uploader.js"></script>
+    <script src="supabase.js"></script>
+    <script src="dash.js"></script>
+    
+    
+    <script>
+        // Initialize date and time display
+        function updateDateTime() {
+            const now = new Date();
+            const date = now.toLocaleDateString('ar-DZ', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            const time = now.toLocaleTimeString('ar-DZ', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            
+            document.getElementById('current-date').textContent = date;
+            document.getElementById('current-time').textContent = time;
+        }
+        
+        // Update every second
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+        
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            if (window.currentPage === 'dashboard') {
+                loadDashboardData();
+            }
+        }, 30000);
+    </script>
+    <script src="admin-check.js"></script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Oussama Rent Car | تأجير سيارات فاخرة</title>
+  <meta name="description" content="تأجير سيارات فاخرة في الجزائر. احجز سيارة أحلامك للرحلات التجارية، العائلية والمناسبات الخاصة.">
+  <meta name="keywords" content="تأجير سيارات الجزائر, سيارات فاخرة, SUV, Oussama Rent Car">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+  <script src="supabase.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="script_update.js" defer></script>
+</head>
+<body>
+
+<!-- Loading -->
+<div class="loading-overlay" id="global-loading">
+  <div class="loading-content">
+    <div class="spinner"></div>
+    <p>جاري تحميل السيارات...</p>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <div class="logo-icon"><i class="fas fa-car"></i></div>
+        <span class="logo-text">Oussama Rent Car</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home"         class="nav-link active"><i class="fas fa-home"></i> <span data-i18n="nav_home">الرئيسية</span></a></li>
+        <li><a href="#cars"         class="nav-link"><i class="fas fa-car"></i> <span data-i18n="nav_cars">السيارات</span></a></li>
+        <li><a href="#about"        class="nav-link"><i class="fas fa-info-circle"></i> <span data-i18n="nav_about">من نحن</span></a></li>
+        <li><a href="#contact"      class="nav-link"><i class="fas fa-phone"></i> <span data-i18n="nav_contact">اتصل بنا</span></a></li>
+        <li><a href="#testimonials" class="nav-link"><i class="fas fa-star"></i> <span data-i18n="nav_testimonials">تقييمات</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ar"><span class="lang-flag">🇩🇿</span> عربي</button>
+          <button class="lang-btn" data-lang="fr"><span class="lang-flag">🇫🇷</span> FR</button>
+          <button class="lang-btn" data-lang="en"><span class="lang-flag">🇺🇸</span> EN</button>
+        </div>
+        <a href="login.html" class="btn btn-admin" title="لوحة التحكم"><i class="fas fa-user-shield"></i></a>
+        <a href="https://wa.me/213563701707" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge"><span><i class="fas fa-crown"></i> <span data-i18n="hero_badge">تجربة فاخرة</span></span></div>
+      <h1 class="hero-title" data-i18n="hero_title">عِش الفخامة في كل رحلة</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">تأجير سيارات فاخرة للرحلات التجارية، العائلية والمناسبات الخاصة. أفضل الأسعار مع خدمة 24/7.</p>
+      <div class="hero-cta">
+        <a href="#cars" class="btn btn-primary btn-icon"><i class="fas fa-car"></i> <span data-i18n="hero_btn_browse">تصفح السيارات</span></a>
+        <button class="btn btn-secondary btn-icon" id="quick-booking-btn"><i class="fas fa-bolt"></i> <span data-i18n="hero_btn_quick">حجز سريع</span></button>
+      </div>
+
+      <!-- Quick Booking -->
+      <div class="quick-booking-card" id="quick-booking-card">
+        <div class="quick-booking-header">
+          <h3><i class="fas fa-bolt"></i> حجز سريع</h3>
+          <button class="close-quick-booking">&times;</button>
+        </div>
+        <form class="quick-booking-form" id="quick-booking-form">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> الاسم الكامل</label>
+            <input type="text" id="quick-name" placeholder="أدخل اسمك الكامل" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+            <input type="tel" id="quick-phone" placeholder="05XXXXXXXX" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-map-marker-alt"></i> الموقع</label>
+              <select id="quick-location">
+                <option value="algiers">الجزائر العاصمة</option>
+                <option value="oran">وهران</option>
+                <option value="constantine">قسنطينة</option>
+                <option value="annaba">عنابة</option>
+                <option value="setif">سطيف</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-car"></i> نوع السيارة</label>
+              <select id="quick-car-type">
+                <option value="all">جميع الأنواع</option>
+                <option value="economy">اقتصادية</option>
+                <option value="suv">دفع رباعي</option>
+                <option value="luxury">فاخرة</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-calendar"></i> تاريخ الاستلام</label>
+              <input type="date" id="quick-pickup-date" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-calendar"></i> تاريخ الإرجاع</label>
+              <input type="date" id="quick-return-date" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-comment"></i> ملاحظات (اختياري)</label>
+            <textarea id="quick-notes" rows="2" placeholder="أي طلبات خاصة..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fas fa-search"></i> بحث عن سيارات متاحة
+          </button>
+        </form>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-icon"><i class="fas fa-car"></i></div>
+          <div><span class="stat-number" data-count="50">0</span><span>+</span><span class="stat-label">سيارة فاخرة</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div><span class="stat-number" data-count="98">0</span><span>%</span><span class="stat-label">عملاء راضون</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><span class="stat-number" data-count="10">0</span><span>+</span><span class="stat-label">موقع في الجزائر</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Image -->
+    <div class="hero-image">
+      <div class="car-slider">
+        <div class="car-slide active">
+          <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1000&q=80" alt="BMW X5 2024" class="hero-car-image" loading="lazy">
+          <div class="car-overlay"><h4>BMW X5 2024</h4><p>دفع رباعي فاخر — 7 مقاعد</p></div>
+        </div>
+        <div class="car-slide">
+          <img src="https://images.unsplash.com/photo-1555212697-194d092e3b8f?auto=format&fit=crop&w=1000&q=80" alt="Mercedes C-Class" class="hero-car-image" loading="lazy">
+          <div class="car-overlay"><h4>Mercedes C-Class 2024</h4><p>سيدان فاخرة — 5 مقاعد</p></div>
+        </div>
+        <div class="car-slide">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Range Rover Sport" class="hero-car-image" loading="lazy">
+          <div class="car-overlay"><h4>Range Rover Sport 2024</h4><p>رياضي فاخر</p></div>
+        </div>
+        <button class="slider-prev"><i class="fas fa-chevron-right"></i></button>
+        <button class="slider-next"><i class="fas fa-chevron-left"></i></button>
+      </div>
+      <div class="floating-features">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <div><h5>تأمين شامل</h5><p>تغطية كاملة بدون قلق</p></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <div><h5>دعم 24/7</h5><p>خدمة عملاء على مدار الساعة</p></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+          <div><h5>تحديث مستمر</h5><p>أسطول حديث ومجدد</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- Cars Section -->
+<section id="cars" class="section cars-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><span data-i18n="cars_badge">أسطولنا</span></div>
+      <h2 class="section-title" data-i18n="cars_title">سياراتنا الفاخرة</h2>
+      <p class="section-subtitle" data-i18n="cars_subtitle">اختر من بين مجموعة متنوعة من السيارات الفاخرة والمريحة</p>
+    </div>
+    <div class="filter-container">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all"><i class="fas fa-layer-group"></i> <span data-i18n="filter_all">الكل</span></button>
+        <button class="filter-tab" data-filter="economy"><i class="fas fa-gas-pump"></i> <span data-i18n="filter_economy">اقتصادية</span></button>
+        <button class="filter-tab" data-filter="suv"><i class="fas fa-truck"></i> <span data-i18n="filter_suv">دفع رباعي</span></button>
+        <button class="filter-tab" data-filter="luxury"><i class="fas fa-crown"></i> <span data-i18n="filter_luxury">فاخرة</span></button>
+        <button class="filter-tab" data-filter="available"><i class="fas fa-check-circle"></i> <span data-i18n="filter_available">متاحة الآن</span></button>
+      </div>
+      <div class="sort-options">
+        <div class="sort-dropdown">
+          <button class="sort-btn">
+            <i class="fas fa-sort-amount-down"></i> <span data-i18n="sort_by">ترتيب:</span>
+            <span class="sort-selected" data-i18n="sort_price_asc">السعر (منخفض→مرتفع)</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="sort-dropdown-menu">
+            <button class="sort-option" data-sort="price-asc" data-i18n="sort_price_asc">السعر (منخفض إلى مرتفع)</button>
+            <button class="sort-option" data-sort="price-desc" data-i18n="sort_price_desc">السعر (مرتفع إلى منخفض)</button>
+            <button class="sort-option" data-sort="name-asc" data-i18n="sort_name_asc">الاسم (أ-ي)</button>
+            <button class="sort-option" data-sort="newest" data-i18n="sort_newest">الأحدث أولاً</button>
+          </div>
+        </div>
+        <button class="view-toggle" id="view-toggle" title="تغيير طريقة العرض"><i class="fas fa-th"></i></button>
+      </div>
+    </div>
+    <div class="cars-grid" id="cars-grid"></div>
+    <div class="loading-state" id="loading-state"><div class="spinner"></div><p>جاري تحميل السيارات...</p></div>
+    <div class="empty-state" id="empty-state" style="display:none">
+      <i class="fas fa-car-crash"></i>
+      <h3>لا توجد سيارات متطابقة</h3>
+      <p>حاول تغيير عوامل التصفية أو العودة لاحقاً</p>
+      <button class="btn btn-secondary" id="reset-filters"><i class="fas fa-redo"></i> إعادة تعيين</button>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="section" style="background:linear-gradient(135deg,rgba(212,175,55,.03),transparent)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><span>لماذا نحن</span></div>
+      <h2 class="section-title">لماذا تختار Oussama Rent Car؟</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px">
+      <div class="why-card" style="background:rgba(26,26,26,.8);border:1px solid #333;border-radius:14px;padding:26px;text-align:center;transition:all .3s" onmouseenter="this.style.borderColor='#D4AF37';this.style.transform='translateY(-5px)'" onmouseleave="this.style.borderColor='#333';this.style.transform='none'">
+        <div style="width:56px;height:56px;background:rgba(212,175,55,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px;color:#D4AF37"><i class="fas fa-medal"></i></div>
+        <h4 style="margin-bottom:7px">أفضل الأسعار</h4>
+        <p style="color:#666;font-size:13px;margin:0">أسعار تنافسية مع ضمان الجودة والفخامة</p>
+      </div>
+      <div class="why-card" style="background:rgba(26,26,26,.8);border:1px solid #333;border-radius:14px;padding:26px;text-align:center;transition:all .3s" onmouseenter="this.style.borderColor='#D4AF37';this.style.transform='translateY(-5px)'" onmouseleave="this.style.borderColor='#333';this.style.transform='none'">
+        <div style="width:56px;height:56px;background:rgba(212,175,55,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px;color:#D4AF37"><i class="fas fa-clock"></i></div>
+        <h4 style="margin-bottom:7px">حجز في دقائق</h4>
+        <p style="color:#666;font-size:13px;margin:0">عملية حجز سهلة وسريعة عبر واتساب أو الهاتف</p>
+      </div>
+      <div class="why-card" style="background:rgba(26,26,26,.8);border:1px solid #333;border-radius:14px;padding:26px;text-align:center;transition:all .3s" onmouseenter="this.style.borderColor='#D4AF37';this.style.transform='translateY(-5px)'" onmouseleave="this.style.borderColor='#333';this.style.transform='none'">
+        <div style="width:56px;height:56px;background:rgba(212,175,55,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px;color:#D4AF37"><i class="fas fa-map-marked-alt"></i></div>
+        <h4 style="margin-bottom:7px">توصيل في كل مكان</h4>
+        <p style="color:#666;font-size:13px;margin:0">نوصل السيارة إليك في أي مكان بالجزائر</p>
+      </div>
+      <div class="why-card" style="background:rgba(26,26,26,.8);border:1px solid #333;border-radius:14px;padding:26px;text-align:center;transition:all .3s" onmouseenter="this.style.borderColor='#D4AF37';this.style.transform='translateY(-5px)'" onmouseleave="this.style.borderColor='#333';this.style.transform='none'">
+        <div style="width:56px;height:56px;background:rgba(212,175,55,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px;color:#D4AF37"><i class="fas fa-shield-alt"></i></div>
+        <h4 style="margin-bottom:7px">تأمين شامل</h4>
+        <p style="color:#666;font-size:13px;margin:0">تغطية تأمينية كاملة لراحة بالك في كل رحلة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="section about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-content">
+        <div class="section-badge"><span data-i18n="about_badge">من نحن</span></div>
+        <h2 class="section-title" data-i18n="about_title">Oussama Rent Car: خبرة وفخامة</h2>
+        <div class="about-text">
+          <p><strong>Oussama Rent Car</strong> هي وكالة تأجير سيارات فاخرة مقرها في الجزائر، نقدم حلول نقل راقية تجمع بين الراحة، الأمان والأناقة.</p>
+          <p>مع سنوات من الخبرة، نحن نتفهم احتياجات عملائنا ونسعى لتقديم تجربة استثنائية تبدأ من الحجز وتنتهي بتسليم السيارة.</p>
+          <div class="about-features">
+            <div class="feature"><div class="feature-icon"><i class="fas fa-award"></i></div><div><h4>جودة مضمونة</h4><p>سياراتنا تمر بفحوصات دورية للتأكد من سلامتها</p></div></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-clock"></i></div><div><h4>مرونة في المواعيد</h4><p>استلام وتسليم السيارة في الوقت الذي يناسبك</p></div></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><div><h4>تأمين شامل</h4><p>تغطية تأمينية كاملة لرحلة آمنة بلا قلق</p></div></div>
+            <div class="feature"><div class="feature-icon"><i class="fas fa-headset"></i></div><div><h4>دعم متواصل</h4><p>فريق دعم فني وإداري متاح 24/7</p></div></div>
+          </div>
+        </div>
+        <div class="about-cta">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-calendar-check"></i> احجز الآن</a>
+          <a href="tel:+213563701707" class="btn btn-secondary"><i class="fas fa-phone"></i> اتصل بنا</a>
+        </div>
+      </div>
+      <div class="about-image">
+        <div class="image-container">
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="فريق Oussama Rent Car" loading="lazy">
+          <div class="image-overlay"></div>
+        </div>
+        <div class="experience-badge">
+          <div class="experience-years"><span>5</span><small>سنوات</small></div>
+          <p>خبرة في تأجير السيارات الفاخرة</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><span data-i18n="testimonials_badge">تقييمات العملاء</span></div>
+      <h2 class="section-title" data-i18n="testimonials_title">ماذا يقول عملاؤنا</h2>
+      <p class="section-subtitle" data-i18n="testimonials_subtitle">ثقة عملائنا هي شهادة نجاحنا</p>
+    </div>
+    <div class="testimonials-slider">
+      <div class="testimonials-track" id="testimonials-track">
+        <div class="testimonial-card"><div class="testimonial-content"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">خدمة ممتازة وسيارات فاخرة. استأجرت BMW X5 لمدة أسبوع وكانت التجربة رائعة. فريق العمل محترف جداً.</p><div class="testimonial-author"><div class="author-avatar">م</div><div class="author-info"><h4>محمد العمري</h4><p>رجل أعمال — الجزائر العاصمة</p></div></div></div></div>
+        <div class="testimonial-card"><div class="testimonial-content"><div class="testimonial-rating">★★★★☆</div><p class="testimonial-text">تجربة جيدة جداً، السيارات نظيفة والخدمة سريعة. أنصح بتجربة Oussama Rent Car لأي شخص يبحث عن سيارات فاخرة.</p><div class="testimonial-author"><div class="author-avatar">س</div><div class="author-info"><h4>سارة بوعزة</h4><p>موظفة — وهران</p></div></div></div></div>
+        <div class="testimonial-card"><div class="testimonial-content"><div class="testimonial-rating">★★★★★</div><p class="testimonial-text">أفضل وكالة لتأجير السيارات في الجزائر. السيارات جديدة تماماً والخدمة 24/7. شكراً لفريق العمل المميز.</p><div class="testimonial-author"><div class="author-avatar">خ</div><div class="author-info"><h4>خالد زواوي</h4><p>طبيب — قسنطينة</p></div></div></div></div>
+      </div>
+      <button class="slider-prev"><i class="fas fa-chevron-right"></i></button>
+      <button class="slider-next"><i class="fas fa-chevron-left"></i></button>
+      <div class="slider-dots">
+        <button class="slider-dot active"></button>
+        <button class="slider-dot"></button>
+        <button class="slider-dot"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section contact-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><span data-i18n="contact_badge">تواصل معنا</span></div>
+      <h2 class="section-title" data-i18n="contact_title">احجز رحلتك الآن</h2>
+      <p class="section-subtitle" data-i18n="contact_subtitle">تواصل معنا للحجز أو الاستفسار عن توفر السيارات</p>
+    </div>
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="contact-info">
+        <div class="contact-card">
+          <h3><i class="fas fa-info-circle"></i> معلومات الاتصال</h3>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div class="contact-content"><h4>الهاتف</h4>
+                <div class="contact-numbers">
+                  <a href="tel:+213563701707">+213 56 370 1707</a>
+                  <a href="tel:+213799707963">+213 79 970 7963</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+              <div class="contact-content"><h4>واتساب</h4>
+                <a href="https://wa.me/213563701707" target="_blank" class="whatsapp-link"><i class="fab fa-whatsapp"></i> ابدأ محادثة</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-content"><h4>البريد الإلكتروني</h4>
+                <div class="contact-emails"><a href="mailto:info@oussama-rent-car.dz">info@oussama-rent-car.dz</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="contact-content"><h4>العنوان</h4><p>الجزائر العاصمة، الجزائر</p></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
+              <div class="contact-content"><h4>ساعات العمل</h4><p>الأحد–الخميس: 8ص–10م<br>الجمعة–السبت: 9ص–8م</p></div>
+            </div>
+          </div>
+          <div class="contact-social">
+            <h4>تابعنا على</h4>
+            <div class="social-links">
+              <a href="https://www.facebook.com/share/19riwEe6Fc/" class="social-link facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/oussama.rent.car" class="social-link instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/213563701707" class="social-link whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="quick-contact">
+          <h4><i class="fas fa-bolt"></i> تواصل فوري</h4>
+          <div class="quick-buttons">
+            <a href="https://wa.me/213563701707" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> واتساب</a>
+            <a href="tel:+213563701707" class="btn btn-phone"><i class="fas fa-phone"></i> اتصل الآن</a>
+            <button class="btn btn-booking" id="open-booking-modal"><i class="fas fa-calendar-check"></i> حجز سريع</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-container">
+        <div class="form-header">
+          <h3><i class="fas fa-paper-plane"></i> أرسل طلب حجز</h3>
+          <p>املأ النموذج وسنتواصل معك خلال 24 ساعة</p>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name"><i class="fas fa-user"></i> الاسم الكامل</label>
+              <input type="text" id="c-name" placeholder="أدخل اسمك الكامل" required>
+            </div>
+            <div class="form-group">
+              <label for="c-phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+              <input type="tel" id="c-phone" placeholder="05XXXXXXXX" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+              <input type="email" id="c-email" placeholder="email@example.com">
+            </div>
+            <div class="form-group">
+              <label for="c-car"><i class="fas fa-car"></i> السيارة المطلوبة</label>
+              <select id="c-car"><option value="">اختر سيارة (اختياري)</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-pickup"><i class="fas fa-calendar"></i> تاريخ الاستلام</label>
+              <input type="date" id="c-pickup">
+            </div>
+            <div class="form-group">
+              <label for="c-return"><i class="fas fa-calendar"></i> تاريخ الإرجاع</label>
+              <input type="date" id="c-return">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-msg"><i class="fas fa-comment"></i> رسالتك / طلبات خاصة</label>
+            <textarea id="c-msg" rows="4" placeholder="أي طلبات خاصة أو معلومات إضافية..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fas fa-paper-plane"></i> إرسال طلب الحجز
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Locations -->
+    <div class="map-section">
+      <div class="map-header">
+        <h3><i class="fas fa-map-marked-alt"></i> مواقعنا في الجزائر</h3>
+        <p>نحن موجودون في 10+ مواقع عبر الجزائر</p>
+      </div>
+      <div class="map-container">
+        <div class="map-placeholder">
+          <div class="map-content">
+            <i class="fas fa-map-marked-alt"></i>
+            <h4>مواقع فروعنا</h4>
+            <div class="location-cards">
+              <div class="location-card"><h5><i class="fas fa-map-marker-alt"></i> الجزائر العاصمة</h5><p>المقر الرئيسي</p></div>
+              <div class="location-card"><h5><i class="fas fa-map-marker-alt"></i> وهران</h5><p>فرع وهران</p></div>
+              <div class="location-card"><h5><i class="fas fa-map-marker-alt"></i> قسنطينة</h5><p>فرع قسنطينة</p></div>
+              <div class="location-card"><h5><i class="fas fa-map-marker-alt"></i> سطيف</h5><p>فرع سطيف</p></div>
+            </div>
+            <a href="https://wa.me/213563701707" target="_blank" class="btn btn-secondary"><i class="fab fa-whatsapp"></i> تواصل للمزيد</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <div class="logo-icon"><i class="fas fa-car"></i></div>
+            <div class="logo-text"><h3>Oussama Rent Car</h3><p>تأجير سيارات فاخرة</p></div>
+          </div>
+          <p class="footer-description">وكالة تأجير سيارات فاخرة في الجزائر، نقدم حلول نقل راقية تجمع بين الراحة، الأمان والأناقة.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/share/19riwEe6Fc/" class="social-link" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/oussama.rent.car" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/213563701707" class="social-link whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+            <li><a href="#cars"><i class="fas fa-chevron-left"></i> السيارات</a></li>
+            <li><a href="#about"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+            <li><a href="#contact"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+            <li><a href="login.html"><i class="fas fa-chevron-left"></i> لوحة التحكم</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">خدماتنا</h4>
+          <ul class="footer-links">
+            <li><a href="#cars"><i class="fas fa-chevron-left"></i> تأجير سيارات فاخرة</a></li>
+            <li><a href="#cars"><i class="fas fa-chevron-left"></i> تأجير دفع رباعي</a></li>
+            <li><a href="#cars"><i class="fas fa-chevron-left"></i> تأجير اقتصادية</a></li>
+            <li><a href="#contact"><i class="fas fa-chevron-left"></i> تأجير طويل الأمد</a></li>
+            <li><a href="#contact"><i class="fas fa-chevron-left"></i> تأجير للشركات</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">معلومات الاتصال</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> الجزائر العاصمة، الجزائر</li>
+            <li><i class="fas fa-phone"></i> +213 56 370 1707</li>
+            <li><i class="fas fa-phone"></i> +213 79 970 7963</li>
+            <li><i class="fas fa-envelope"></i> info@oussama-rent-car.dz</li>
+            <li><i class="fas fa-clock"></i> الأحد–الخميس: 8ص–10م</li>
+          </ul>
+          <div class="footer-newsletter">
+            <h4>اشترك في النشرة البريدية</h4>
+            <form class="newsletter-form" onsubmit="event.preventDefault();this.reset();showGlobalToast('شكراً على اشتراكك!','success')">
+              <input type="email" placeholder="بريدك الإلكتروني" required>
+              <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-content">
+        <p class="copyright">&copy; <span id="current-year"></span> Oussama Rent Car. جميع الحقوق محفوظة.</p>
+        <div class="footer-bottom-links">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
+        </div>
+        <div class="developer-credit">
+          <span>تطوير:</span>
+          <a href="https://www.linkedin.com/in/mohamed-el-amine-meghezzi-larafi-8b7ba9193/" target="_blank" rel="noopener noreferrer" class="dev-linkedin-link">
+            <i class="fab fa-linkedin"></i> Mohamed El Amine
+          </a>
+        </div>
+        <div class="payment-methods">
+          <span>طرق الدفع:</span>
+          <div class="payment-icons">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fas fa-money-bill-wave"></i>
+            <i class="fas fa-university"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+  <a href="https://wa.me/213563701707" class="whatsapp-float-footer" target="_blank">
+    <i class="fab fa-whatsapp"></i><span>تواصل معنا</span>
+  </a>
+</footer>
+
+<!-- Modals -->
+<div class="modal" id="booking-modal">
+  <div class="modal-overlay"></div>
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3><i class="fas fa-calendar-check"></i> إتمام الحجز</h3>
+      <button class="modal-close" data-modal="booking-modal">&times;</button>
+    </div>
+    <div class="modal-body" id="booking-form-container"></div>
+  </div>
+</div>
+<div class="modal" id="booking-confirmation-modal">
+  <div class="modal-overlay"></div>
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3><i class="fas fa-check-circle"></i> تأكيد الحجز</h3>
+      <button class="modal-close" data-modal="booking-confirmation-modal">&times;</button>
+    </div>
+    <div class="modal-body" id="confirmation-content"></div>
+  </div>
+</div>
+<div class="modal" id="car-details-modal">
+  <div class="modal-overlay"></div>
+  <div class="modal-container modal-lg">
+    <div class="modal-header">
+      <h3 id="car-modal-title">تفاصيل السيارة</h3>
+      <button class="modal-close" data-modal="car-details-modal">&times;</button>
+    </div>
+    <div class="modal-body"><div id="car-details-container"></div></div>
+  </div>
+</div>
+<div class="toast" id="toast">
+  <div class="toast-content"><i class="toast-icon"></i><div class="toast-message"></div></div>
+  <button class="toast-close"><i class="fas fa-times"></i></button>
+  <div class="toast-progress"></div>
+</div>
+
+<script>
+// تهيئة التواريخ والسنة
+document.addEventListener('DOMContentLoaded', function () {
+  const today = new Date(), tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
+  const fmt = d => d.toISOString().split('T')[0];
+  document.querySelectorAll('input[type="date"]').forEach(i => {
+    i.min = fmt(today);
+    if (i.id && i.id.includes('pickup')) i.value = fmt(today);
+    if (i.id && i.id.includes('return')) i.value = fmt(tomorrow);
+  });
+  document.getElementById('current-year').textContent = today.getFullYear();
+
+  // scroll header
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header?.classList.toggle('scrolled', window.scrollY > 50);
+    document.querySelectorAll('section[id]').forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100)
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + s.id));
+    });
+  });
+
+  // testimonials auto-slide
+  const track = document.getElementById('testimonials-track');
+  const dots  = document.querySelectorAll('.slider-dot');
+  let cur = 0, total = 3;
+  function goTo(i) {
+    cur = (i + total) % total;
+    if (track) track.style.transform = `translateX(${cur * 100}%)`;
+    dots.forEach((d, idx) => d.classList.toggle('active', idx === cur));
+  }
+  document.querySelector('.testimonials-slider .slider-prev')?.addEventListener('click', () => goTo(cur - 1));
+  document.querySelector('.testimonials-slider .slider-next')?.addEventListener('click', () => goTo(cur + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+  setInterval(() => goTo(cur + 1), 5500);
+
+  // نموذج الاتصال → يحفظ كرسالة
+  document.getElementById('contact-form')?.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const data = {
+      name:    document.getElementById('c-name').value,
+      phone:   document.getElementById('c-phone').value,
+      email:   document.getElementById('c-email').value,
+      message: `سيارة: ${document.getElementById('c-car').selectedOptions[0]?.text||'غير محدد'}\nالاستلام: ${document.getElementById('c-pickup').value||'-'}\nالإرجاع: ${document.getElementById('c-return').value||'-'}\nرسالة: ${document.getElementById('c-msg').value||'-'}`,
+      status:  'unread'
+    };
+    try {
+      await window.API.messages.create(data);
+    } catch(err) {
+      // fallback to localStorage already handled by API
+      const msgs = JSON.parse(localStorage.getItem('orc_messages')||'[]');
+      msgs.unshift({ ...data, id:'msg_'+Date.now(), created_at:new Date().toISOString() });
+      localStorage.setItem('orc_messages', JSON.stringify(msgs));
+    }
+    this.reset();
+    showGlobalToast('تم إرسال طلبك! سنتواصل معك قريباً.', 'success');
+  });
+
+  // زر الحجز السريع من قسم الاتصال
+  document.getElementById('open-booking-modal')?.addEventListener('click', () => {
+    const c = document.getElementById('quick-booking-card');
+    c?.classList.add('show');
+    c?.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+});
+
+function showGlobalToast(msg, type='info') {
+  const t = document.getElementById('toast'); if (!t) return;
+  const icons = { success:'fa-check-circle', error:'fa-exclamation-circle', warning:'fa-exclamation-triangle', info:'fa-info-circle' };
+  t.querySelector('.toast-message').textContent = msg;
+  t.querySelector('.toast-icon').className = `toast-icon fas ${icons[type]||icons.info}`;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 5000);
+}
+</script>
+<script>
+  // تسجيل Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول — Oussama Rent Car</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:#0a0a0a;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;direction:rtl;overflow:hidden}
+.bg{position:fixed;inset:0;pointer-events:none}
+.bg::before{content:'';position:absolute;top:-30%;right:-20%;width:60%;height:60%;background:radial-gradient(ellipse,rgba(212,175,55,.07) 0%,transparent 70%);animation:float 12s ease-in-out infinite}
+.bg::after{content:'';position:absolute;bottom:-30%;left:-20%;width:60%;height:60%;background:radial-gradient(ellipse,rgba(15,76,117,.08) 0%,transparent 70%);animation:float 16s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(20px,-20px) rotate(5deg)}}
+.wrap{position:relative;z-index:1;width:100%;max-width:420px;padding:20px}
+.card{background:linear-gradient(145deg,rgba(26,26,26,.92),rgba(10,10,10,.97));border:1px solid rgba(212,175,55,.15);border-radius:20px;padding:38px;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:slideUp .5s ease-out}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.logo-wrap{text-align:center;margin-bottom:32px}
+.logo-icon{width:78px;height:78px;background:linear-gradient(135deg,#D4AF37,#B8860B);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-size:34px;color:#000;margin-bottom:14px;box-shadow:0 8px 24px rgba(212,175,55,.3)}
+.logo-wrap h1{font-size:21px;font-weight:800;background:linear-gradient(135deg,#D4AF37,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.logo-wrap p{color:#555;font-size:13px}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:13px;color:#aaa;margin-bottom:7px;font-weight:500}
+.inp-wrap{position:relative}
+.inp-wrap .ico{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#D4AF37;font-size:15px}
+.inp-wrap input{width:100%;padding:12px 42px 12px 42px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;font-size:14px;font-family:'Tajawal',sans-serif;transition:all .25s;direction:rtl}
+.inp-wrap input:focus{outline:none;border-color:#D4AF37;background:rgba(212,175,55,.06);box-shadow:0 0 0 3px rgba(212,175,55,.1)}
+.inp-wrap input::placeholder{color:#444}
+.eye{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#444;cursor:pointer;background:none;border:none;font-size:15px;transition:color .2s}
+.eye:hover{color:#D4AF37}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,#D4AF37,#B8860B);border:none;border-radius:10px;color:#000;font-size:15px;font-weight:700;font-family:'Tajawal',sans-serif;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.4)}
+.btn-login:disabled{opacity:.7;cursor:not-allowed;transform:none}
+.err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#f87171;padding:10px 14px;border-radius:8px;font-size:13px;margin-top:14px;display:none;align-items:center;gap:8px}
+.err.show{display:flex}
+.hint{background:rgba(212,175,55,.04);border:1px solid rgba(212,175,55,.12);border-radius:10px;padding:14px;margin-top:22px}
+.hint p{font-size:12px;color:#555;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.hint p:last-child{margin:0}
+.hint i{color:#D4AF37;width:14px}
+.back{text-align:center;margin-top:18px}
+.back a{color:#444;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.back a:hover{color:#D4AF37}
+.dots{display:none;gap:3px}
+.btn-login.loading .dots{display:inline-flex}
+.btn-login.loading .btn-txt{display:none}
+.dots span{width:5px;height:5px;background:#000;border-radius:50%;animation:pulse 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <div class="card">
+    <div class="logo-wrap">
+      <div class="logo-icon"><i class="fas fa-car"></i></div>
+      <h1>Oussama Rent Car</h1>
+      <p>لوحة التحكم الإدارية</p>
+    </div>
+
+    <form id="frm">
+      <div class="fg">
+        <label>اسم المستخدم</label>
+        <div class="inp-wrap">
+          <i class="fas fa-user ico"></i>
+          <input type="text" id="usr" placeholder="أدخل اسم المستخدم" autocomplete="username" required>
+        </div>
+      </div>
+      <div class="fg">
+        <label>كلمة المرور</label>
+        <div class="inp-wrap">
+          <i class="fas fa-lock ico"></i>
+          <input type="password" id="pwd" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
+          <button type="button" class="eye" id="eye"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <button type="submit" class="btn-login" id="btn">
+        <i class="fas fa-sign-in-alt btn-icon"></i>
+        <span class="btn-txt">تسجيل الدخول</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </button>
+      <div class="err" id="err"><i class="fas fa-exclamation-circle"></i> <span id="err-msg">اسم المستخدم أو كلمة المرور غير صحيحة</span></div>
+    </form>
+
+    <div class="hint">
+      <p><i class="fas fa-key"></i> <strong style="color:#D4AF37">admin</strong> / <strong style="color:#D4AF37">Oussama2024@</strong></p>
+      <p><i class="fas fa-user-tie"></i> <strong style="color:#D4AF37">manager</strong> / <strong style="color:#D4AF37">Manager123!</strong></p>
+      <p><i class="fas fa-user"></i> <strong style="color:#D4AF37">staff</strong> / <strong style="color:#D4AF37">Staff2024#</strong></p>
+    </div>
+
+    <div class="back"><a href="index.html"><i class="fas fa-arrow-right"></i> العودة للموقع</a></div>
+  </div>
+</div>
+
+<script>
+const USERS = [
+  { username:'admin',   password:'Oussama2024@', role:'admin'   },
+  { username:'manager', password:'Manager123!',  role:'manager' },
+  { username:'staff',   password:'Staff2024#',   role:'staff'   },
+  { username:'admin',   password:'admin123',      role:'admin'   }, // dev only
+];
+
+document.getElementById('eye').addEventListener('click', function () {
+  const p = document.getElementById('pwd');
+  const on = p.type === 'password';
+  p.type = on ? 'text' : 'password';
+  this.querySelector('i').className = on ? 'fas fa-eye-slash' : 'fas fa-eye';
+});
+
+document.querySelectorAll('input').forEach(i => i.addEventListener('input', () => {
+  document.getElementById('err').classList.remove('show');
+}));
+
+document.getElementById('frm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const usr = document.getElementById('usr').value.trim();
+  const pwd = document.getElementById('pwd').value;
+  const btn = document.getElementById('btn');
+
+  btn.classList.add('loading'); btn.disabled = true;
+
+  setTimeout(() => {
+    const user = USERS.find(u => u.username === usr && u.password === pwd);
+    if (user) {
+      localStorage.setItem('orc_admin', 'true');
+      sessionStorage.setItem('orc_session', 'active');
+      sessionStorage.setItem('orc_time', Date.now());
+      sessionStorage.setItem('orc_role', user.role);
+      document.querySelector('.btn-txt') && (document.querySelector('.btn-txt').textContent = '✓ جاري التحميل...');
+      setTimeout(() => window.location.href = 'dashboard.html', 500);
+    } else {
+      btn.classList.remove('loading'); btn.disabled = false;
+      const err = document.getElementById('err'); err.classList.add('show');
+      btn.style.animation = 'shake .3s ease';
+      setTimeout(() => btn.style.animation = '', 300);
+    }
+  }, 700);
+});
+</script>
+</body>
+</html>
